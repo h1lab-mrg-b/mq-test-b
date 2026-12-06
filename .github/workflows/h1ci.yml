@@ -1,0 +1,10 @@
+name: h1ci
+# Investigación de seguridad (HackerOne, Mergify) sobre org propia: CI lento para observar la merge queue.
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  h1ci:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "head=${{ github.event.pull_request.head.sha }}"; sleep 150
