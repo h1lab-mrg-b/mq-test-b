@@ -1,0 +1,15 @@
+pull_request_rules:
+  - name: h1mq-auto
+    conditions:
+      - label = h1mq
+    actions:
+      queue:
+        name: h1mq
+queue_rules:
+  - name: h1mq
+    batch_size: 2
+    batch_max_wait_time: 10 s
+    merge_method: fast-forward
+    update_method: rebase
+    merge_conditions:
+      - check-success = h1ci
